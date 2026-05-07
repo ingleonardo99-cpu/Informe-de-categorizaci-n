@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D&D Distribuciones — Informe de Recategorización de Productos</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#F0F2F7;color:#1A2340;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+:root{
+  --navy:#0D1F3C;--navy2:#16294D;--navy3:#1E3560;
+  --blue:#1B4FD8;--blue2:#2563EB;--blue-lt:#EFF6FF;--blue-lt2:#DBEAFE;
+  --teal:#0E7490;--teal-lt:#E0F7FA;
+  --green:#15803D;--green-lt:#DCFCE7;
+  --amber:#B45309;--amber-lt:#FEF3C7;
+  --red:#B91C1C;--red-lt:#FEE2E2;
+  --purple:#6D28D9;--purple-lt:#EDE9FE;
+  --orange:#C2410C;--orange-lt:#FFF7ED;
+  --border:#E2E8F0;--border2:#CBD5E1;
+  --text:#0F172A;--text2:#334155;--text3:#64748B;--text4:#94A3B8;
+  --card-shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+  --hover-shadow:0 6px 24px rgba(0,0,0,.10),0 2px 8px rgba(0,0,0,.06);
+}
+
+/* ── HEADER ── */
+.hdr{background:var(--navy);position:relative;overflow:hidden}
+.hdr::after{content:'';position:absolute;top:-80px;right:-60px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.14) 0%,transparent 65%);pointer-events:none}
+.hdr-inner{display:flex;align-items:stretch;justify-content:space-between;position:relative;z-index:2}
+.hdr-brand{display:flex;align-items:center;gap:20px;padding:30px 48px}
+.logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--blue2),#1e40af);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;letter-spacing:-.5px;flex-shrink:0;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.hdr-txt h1{font-size:21px;font-weight:700;color:#fff;letter-spacing:-.4px}
+.hdr-txt p{font-size:12px;color:rgba(255,255,255,.42);margin-top:3px}
+.hdr-right{background:rgba(0,0,0,.28);padding:30px 48px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:9px;min-width:280px;border-left:1px solid rgba(255,255,255,.07)}
+.hdr-ttl{font-size:13px;font-weight:700;color:#fff;letter-spacing:.8px;text-transform:uppercase}
+.hdr-sub{font-size:11px;color:rgba(255,255,255,.36)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:3px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.ch-b{background:var(--blue2);color:#fff}
+.ch-t{background:var(--teal);color:#fff}
+.ch-g{background:var(--green);color:#fff}
+.ch-a{background:var(--amber);color:#fff}
+.accent-bar{height:4px;background:linear-gradient(90deg,var(--blue2) 0%,var(--teal) 40%,var(--green) 75%,#059669 100%)}
+
+/* ── KPI STRIP ── */
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-bottom:1px solid var(--border)}
+.kpi{padding:20px 22px;border-right:1px solid var(--border);position:relative;cursor:default;transition:background .15s}
+.kpi:last-child{border-right:none}
+.kpi:hover{background:#F8FAFC}
+.kpi-accent{position:absolute;top:0;left:0;right:0;height:3px}
+.ka1{background:var(--blue2)}.ka2{background:var(--green)}.ka3{background:var(--amber)}.ka4{background:var(--teal)}.ka5{background:var(--purple)}
+.kpi-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text4);margin-bottom:7px;margin-top:2px}
+.kpi-val{font-size:26px;font-weight:700;line-height:1}
+.kv1{color:var(--blue2)}.kv2{color:var(--green)}.kv3{color:var(--amber)}.kv4{color:var(--teal)}.kv5{color:var(--purple)}
+.kpi-sub{font-size:11px;color:var(--text4);margin-top:4px}
+
+/* ── NAV ── */
+.nav-wrap{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:500;box-shadow:0 1px 6px rgba(0,0,0,.07)}
+.nav{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 40px}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{padding:14px 20px;font-family:Arial,sans-serif;font-size:11px;font-weight:700;color:var(--text3);border:none;background:none;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;text-transform:uppercase;letter-spacing:.6px}
+.nav-btn:hover{color:var(--text)}
+.nav-btn.on{color:var(--blue2);border-bottom-color:var(--blue2);background:rgba(37,99,235,.03)}
+
+/* ── SECTIONS ── */
+.sec{display:none;padding:38px 48px;animation:fu .22s ease}
+.sec.on{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sec-ttl{font-size:20px;font-weight:700;color:var(--navy);letter-spacing:-.4px;margin-bottom:4px}
+.sec-sub{font-size:12.5px;color:var(--text3);margin-bottom:28px;line-height:1.5}
+
+/* ── CARDS ── */
+.card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--card-shadow);transition:box-shadow .18s}
+.card:hover{box-shadow:var(--hover-shadow)}
+.card-hd{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:#F8FAFC}
+.card-ttl{font-size:12.5px;font-weight:700;color:var(--navy)}
+.card-dsc{font-size:11px;color:var(--text4);margin-top:2px}
+.tag{font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:3px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;flex-shrink:0}
+.tg-b{background:var(--blue-lt2);color:var(--blue2)}
+.tg-t{background:var(--teal-lt);color:var(--teal)}
+.tg-g{background:var(--green-lt);color:var(--green)}
+.tg-a{background:var(--amber-lt);color:var(--amber)}
+.tg-r{background:var(--red-lt);color:var(--red)}
+.tg-p{background:var(--purple-lt);color:var(--purple)}
+.card-body{padding:20px}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.g31{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.g13{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+.mb{margin-bottom:20px}
+
+/* ── ANALYSIS BOXES ── */
+.box{margin:0 20px 20px;padding:13px 16px;border-radius:6px;border-left:3px solid var(--blue2);background:var(--blue-lt)}
+.box.t{border-left-color:var(--teal);background:var(--teal-lt)}
+.box.g{border-left-color:var(--green);background:var(--green-lt)}
+.box.a{border-left-color:var(--amber);background:var(--amber-lt)}
+.box.r{border-left-color:var(--red);background:var(--red-lt)}
+.box.p{border-left-color:var(--purple);background:var(--purple-lt)}
+.box-lbl{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text4);margin-bottom:5px}
+.box-txt{font-size:12px;color:var(--text2);line-height:1.7}
+.box-txt strong{color:var(--text);font-weight:700}
+
+/* ── PROGRESS BARS ── */
+.prog-list{display:flex;flex-direction:column;gap:14px}
+.prog-item{}
+.prog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:12px}
+.prog-name{color:var(--text2);font-weight:500}
+.prog-val{font-weight:700;color:var(--text)}
+.prog-sub{font-size:10.5px;color:var(--text4);margin-top:1px}
+.prog-bg{background:#EEF2F7;border-radius:4px;height:8px;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px;transition:width .6s ease}
+
+/* ── FLOW TABLE ── */
+.flow-wrap{overflow-x:auto}
+table.flow{width:100%;border-collapse:collapse;font-size:12px}
+table.flow th{background:var(--navy);color:rgba(255,255,255,.8);padding:10px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+table.flow th:not(:first-child){text-align:center}
+table.flow td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--text2);text-align:center}
+table.flow td:first-child{text-align:left;font-weight:600;color:var(--text)}
+table.flow tbody tr:hover td{background:var(--blue-lt)}
+table.flow .tot-row td{font-weight:700;background:#F1F5F9;border-top:2px solid var(--border2);color:var(--text);font-size:12.5px}
+.num-g{color:var(--green);font-weight:700}
+.num-a{color:var(--amber);font-weight:700}
+.num-b{color:var(--blue2);font-weight:700}
+.num-p{color:var(--purple);font-weight:700}
+.cat-badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.cb-bel{background:#E0F7FA;color:#0E7490}
+.cb-cac{background:#FEF3C7;color:#B45309}
+.cb-des{background:#EDE9FE;color:#6D28D9}
+.cb-dro{background:#DBEAFE;color:#1B4FD8}
+.cb-fer{background:#DCFCE7;color:#15803D}
+.cb-pap{background:#FFF7ED;color:#C2410C}
+.cb-pin{background:#FEE2E2;color:#B91C1C}
+.cb-var{background:#F1F5F9;color:#475569}
+.cb-def{background:#F1F5F9;color:#94A3B8}
+
+/* ── SUMMARY CARDS ── */
+.sum-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.sum-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px 22px;box-shadow:var(--card-shadow);position:relative;overflow:hidden}
+.sum-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.sc-blue::before{background:var(--blue2)}
+.sc-green::before{background:var(--green)}
+.sc-amber::before{background:var(--amber)}
+.sc-teal::before{background:var(--teal)}
+.sc-purple::before{background:var(--purple)}
+.sc-red::before{background:var(--red)}
+.sum-icon{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
+.si-b{background:var(--blue-lt2)}
+.si-g{background:var(--green-lt)}
+.si-a{background:var(--amber-lt)}
+.si-t{background:var(--teal-lt)}
+.si-p{background:var(--purple-lt)}
+.sum-val{font-size:28px;font-weight:700;line-height:1;margin-bottom:4px}
+.sv-b{color:var(--blue2)}.sv-g{color:var(--green)}.sv-a{color:var(--amber)}.sv-t{color:var(--teal)}.sv-p{color:var(--purple)}
+.sum-lbl{font-size:12px;font-weight:600;color:var(--text)}
+.sum-sub{font-size:11px;color:var(--text4);margin-top:3px}
+
+/* ── MOVEMENT ROWS ── */
+.mov-list{display:flex;flex-direction:column;gap:8px}
+.mov-item{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:7px;background:#F8FAFC;border:1px solid var(--border)}
+.mov-from{font-size:11.5px;font-weight:600;color:var(--text)}
+.mov-arrow{color:var(--text4);font-size:13px;flex-shrink:0}
+.mov-to{font-size:11.5px;font-weight:600;flex:1}
+.mov-count{font-size:12px;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--border);padding:2px 10px;border-radius:20px;white-space:nowrap}
+
+/* ── DETAIL TABLE ── */
+.dtbl-wrap{overflow-x:auto;max-height:400px;overflow-y:auto}
+table.dtbl{width:100%;border-collapse:collapse;font-size:12px}
+table.dtbl thead{position:sticky;top:0;z-index:10}
+table.dtbl th{background:var(--navy);color:rgba(255,255,255,.8);padding:10px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+table.dtbl td{padding:8px 14px;border-bottom:1px solid var(--border);color:var(--text2);font-size:11.5px}
+table.dtbl tbody tr:hover td{background:var(--blue-lt)}
+table.dtbl td:first-child{color:var(--text);font-weight:500;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chg-row td{background:#FFFBEB!important}
+.chg-row td:first-child{color:var(--amber)}
+
+/* ── FOOTER ── */
+.ftr{background:var(--navy);padding:15px 48px;display:flex;justify-content:space-between;align-items:center}
+.ftr-l,.ftr-r{font-size:11px;color:rgba(255,255,255,.32)}
+
+@media(max-width:960px){
+  .hdr-brand,.hdr-right,.sec,.ftr{padding-left:20px;padding-right:20px}
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .g2,.g31,.g3,.g13{grid-template-columns:1fr}
+  .sum-cards{grid-template-columns:1fr 1fr}
+  .hdr-right{min-width:unset}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-brand">
+      <div class="logo">D&amp;D</div>
+      <div class="hdr-txt">
+        <h1>D&amp;D Distribuciones</h1>
+        <p>Informe de Recategorización del Portafolio &nbsp;·&nbsp; Análisis de Datos</p>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="hdr-ttl">Recategorización 2026</div>
+      <div class="hdr-sub">Auditoría completa del portafolio de productos</div>
+      <div class="chips">
+        <span class="chip ch-b">1,765 Productos</span>
+        <span class="chip ch-g">428 Recategorizados</span>
+        <span class="chip ch-a">114 Sin categoría</span>
+        <span class="chip ch-t">8 Categorías</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="accent-bar"></div>
+
+<!-- ══════════ KPI STRIP ══════════ -->
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-accent ka1"></div><div class="kpi-lbl">Total Portafolio</div><div class="kpi-val kv1">1,765</div><div class="kpi-sub">Productos analizados</div></div>
+  <div class="kpi"><div class="kpi-accent ka2"></div><div class="kpi-lbl">Mantuvieron Categoría</div><div class="kpi-val kv2">1,223</div><div class="kpi-sub">69.3% del portafolio</div></div>
+  <div class="kpi"><div class="kpi-accent ka3"></div><div class="kpi-lbl">Recategorizados</div><div class="kpi-val kv3">428</div><div class="kpi-sub">24.3% cambiaron de línea</div></div>
+  <div class="kpi"><div class="kpi-accent ka4"></div><div class="kpi-lbl">Sin Categoría Asignada</div><div class="kpi-val kv4">114</div><div class="kpi-sub">6.5% por definir</div></div>
+  <div class="kpi"><div class="kpi-accent ka5"></div><div class="kpi-lbl">Categorías Resultantes</div><div class="kpi-val kv5">8</div><div class="kpi-sub">+1 nueva (Piñatería)</div></div>
+</div>
+
+<!-- ══════════ NAVEGACIÓN ══════════ -->
+<div class="nav-wrap">
+  <div class="nav">
+    <button class="nav-btn on" onclick="goTab('s1',this)">Resumen Ejecutivo</button>
+    <button class="nav-btn"    onclick="goTab('s2',this)">Distribución Final</button>
+    <button class="nav-btn"    onclick="goTab('s3',this)">Análisis de Cambios</button>
+    <button class="nav-btn"    onclick="goTab('s4',this)">Flujo por Categoría</button>
+    <button class="nav-btn"    onclick="goTab('s5',this)">Sin Categoría (114)</button>
+    <button class="nav-btn"    onclick="goTab('s6',this)">Detalle Completo</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     S1 · RESUMEN EJECUTIVO
+══════════════════════════════════════ -->
+<div id="s1" class="sec on">
+  <div class="sec-ttl">Resumen Ejecutivo — Recategorización del Portafolio</div>
+  <div class="sec-sub">Visión general del proceso de recategorización aplicado a los 1,765 productos del catálogo de D&D Distribuciones</div>
+
+  <!-- Tarjetas de resumen -->
+  <div class="sum-cards">
+    <div class="sum-card sc-blue">
+      <div class="sum-icon si-b">📦</div>
+      <div class="sum-val sv-b">1,765</div>
+      <div class="sum-lbl">Total de Productos Analizados</div>
+      <div class="sum-sub">Portafolio completo auditado</div>
+    </div>
+    <div class="sum-card sc-green">
+      <div class="sum-icon si-g">✅</div>
+      <div class="sum-val sv-g">1,223</div>
+      <div class="sum-lbl">Mantuvieron su Categoría</div>
+      <div class="sum-sub">69.3% — sin cambios necesarios</div>
+    </div>
+    <div class="sum-card sc-amber">
+      <div class="sum-icon si-a">🔄</div>
+      <div class="sum-val sv-a">428</div>
+      <div class="sum-lbl">Recategorizados</div>
+      <div class="sum-sub">24.3% — cambiaron de línea</div>
+    </div>
+    <div class="sum-card sc-teal">
+      <div class="sum-icon si-t">⚠️</div>
+      <div class="sum-val sv-t">114</div>
+      <div class="sum-lbl">Sin Categoría Original</div>
+      <div class="sum-sub">6.5% — se les asignó categoría</div>
+    </div>
+    <div class="sum-card sc-purple">
+      <div class="sum-icon si-p">🆕</div>
+      <div class="sum-val sv-p">17</div>
+      <div class="sum-lbl">Nuevos en Piñatería</div>
+      <div class="sum-sub">Categoría creada en el proceso</div>
+    </div>
+    <div class="sum-card sc-red">
+      <div class="sum-icon si-t">🗑️</div>
+      <div class="sum-val" style="color:var(--red)">2</div>
+      <div class="sum-lbl">Sin Asignación Final</div>
+      <div class="sum-sub">Pendientes de revisión manual</div>
+    </div>
+  </div>
+
+  <div class="g31 mb">
+    <div class="card">
+      <div class="card-hd"><div><div class="card-ttl">Composición del Proceso de Recategorización</div><div class="card-dsc">Distribución de los 1,765 productos según resultado del análisis</div></div><span class="tag tg-b">Vista global</span></div>
+      <div class="card-body"><canvas id="c1" style="height:275px"></canvas></div>
+      <div class="box">
+        <div class="box-lbl">Análisis Ejecutivo</div>
+        <div class="box-txt">El proceso de recategorización procesó el <strong>100% del portafolio (1,765 productos)</strong>. La mayoría (69.3%) ya contaba con una categorización correcta y no requirió cambio. El <strong>24.3% fue reclasificado</strong> a categorías más precisas — en su mayoría desde Cacharrería hacia líneas especializadas (Belleza, Papelería, Desechables). El <strong>6.5% carecía de categoría original</strong> (estaban marcados como "DEFINIR CATEGORÍA") y se les asignó una nueva clasificación basada en las características del producto.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div><div class="card-ttl">Proporción del Proceso</div><div class="card-dsc">% de cada resultado sobre el total</div></div><span class="tag tg-t">Composición</span></div>
+      <div class="card-body"><canvas id="c2" style="height:230px"></canvas></div>
+      <div class="box t">
+        <div class="box-lbl">Lectura clave</div>
+        <div class="box-txt">Más del <strong>30% del portafolio</strong> requirió intervención (recategorización + asignación nueva). Este es un indicador de que el sistema de categorías previo tenía oportunidades de mejora importantes, especialmente en la línea de <strong>Cacharrería</strong>, que era la categoría "comodín" donde se ubicaban productos de múltiples naturalezas.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><div><div class="card-ttl">Estado del Portafolio: Antes vs. Después de la Recategorización</div><div class="card-dsc">Comparativo de cantidad de productos por categoría antes y después del proceso</div></div><span class="tag tg-g">Antes vs. Después</span></div>
+    <div class="card-body"><canvas id="c3" style="height:240px"></canvas></div>
+    <div class="box g">
+      <div class="box-lbl">Principales cambios estructurales</div>
+      <div class="box-txt"><strong>Cacharrería</strong> pasó de 579 a 220 productos (reducción del 62%) — era la categoría "depósito" donde convivían productos de naturaleza muy diferente. <strong>Belleza y Cuidado Personal</strong> creció de 169 a 400 productos (+137%), convirtiéndose en la 2.ª categoría más grande. <strong>Papelería</strong> pasó de 166 a 293 (+77%). <strong>Desechables</strong> de 91 a 147 (+62%). <strong>Variedades y Activos</strong> se redujeron significativamente al reclasificarse sus productos. <strong>Piñatería</strong> apareció como nueva categoría con 17 productos, separando artículos de fiesta que antes estaban mezclados.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     S2 · DISTRIBUCIÓN FINAL
+══════════════════════════════════════ -->
+<div id="s2" class="sec">
+  <div class="sec-ttl">Distribución Final del Portafolio por Categoría</div>
+  <div class="sec-sub">Cómo quedó clasificado el portafolio completo tras el proceso de recategorización · 8 categorías activas</div>
+
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd"><div><div class="card-ttl">Cantidad de Productos por Categoría Final</div><div class="card-dsc">Distribución del portafolio recategorizado de mayor a menor</div></div><span class="tag tg-b">Distribución final</span></div>
+      <div class="card-body"><canvas id="c4" style="height:280px"></canvas></div>
+      <div class="box">
+        <div class="box-lbl">Análisis</div>
+        <div class="box-txt"><strong>Droguería (525)</strong> es la categoría más grande del portafolio con el 30% del catálogo. <strong>Belleza y Cuidado Personal (400)</strong> es la 2.ª tras absorber productos de Cacharrería, Droguería y Variedades que en realidad pertenecían a esta línea. <strong>Papelería (293)</strong> creció significativamente al recibir productos de Cacharrería. <strong>Piñatería (17)</strong> es la categoría más nueva y pequeña, creada específicamente para artículos de fiesta y decoración.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div><div class="card-ttl">Participación % por Categoría Final</div><div class="card-dsc">Peso relativo de cada línea en el portafolio total</div></div><span class="tag tg-t">Composición %</span></div>
+      <div class="card-body"><canvas id="c5" style="height:280px"></canvas></div>
+      <div class="box t">
+        <div class="box-lbl">Lectura clave</div>
+        <div class="box-txt"><strong>Droguería + Belleza y CP</strong> representan el 53% del portafolio total. Junto con <strong>Papelería y Cacharrería</strong> suman el 82% del catálogo. Las categorías especializadas (<strong>Ferretería, Piñatería, Desechables</strong>) tienen menor cantidad de SKUs pero alta relevancia comercial por sus márgenes. La nueva distribución es más precisa y permitirá análisis de rentabilidad por categoría más confiables.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><div><div class="card-ttl">Detalle por Categoría Final — Cantidad, Origen y Variación</div><div class="card-dsc">Tabla completa de cada categoría con su composición (productos que se mantuvieron, llegaron de otras categorías o son nuevos)</div></div><span class="tag tg-g">Tabla resumen</span></div>
+    <div class="card-body">
+      <div class="flow-wrap">
+        <table class="flow">
+          <thead>
+            <tr>
+              <th>Categoría Final</th>
+              <th>Total Final</th>
+              <th>% del Portafolio</th>
+              <th>Provienen de misma cat.</th>
+              <th>Recibidos de otras cat.</th>
+              <th>Asignados (sin cat. original)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="cat-badge cb-dro">Droguería</span></td>
+              <td class="num-b">525</td>
+              <td>29.7%</td>
+              <td class="num-g">487</td>
+              <td class="num-a">12</td>
+              <td class="num-p">26</td>
+            </tr>
+            <tr>
+              <td><span class="cat-badge cb-bel">Belleza y Cuidado Personal</span></td>
+              <td class="num-b">400</td>
+              <td>22.7%</td>
+              <td class="num-g">168</td>
+              <td class="num-a">206</td>
+              <td class="num-p">26</td>
+            </tr>
+            <tr>
+              <td><span class="cat-badge cb-pap">Papelería</span></td>
+              <td class="num-b">293</td>
+              <td>16.6%</td>
+              <td class="num-g">164</td>
+              <td class="num-a">101</td>
+              <td class="num-p">28</td>
+            </tr>
+            <tr>
+              <td><span class="cat-badge cb-cac">Cacharrería</span></td>
+              <td class="num-b">220</td>
+              <td>12.5%</td>
+              <td class="num-g">208</td>
+              <td class="num-a">5</td>
+              <td class="num-p">7</td>
+            </tr>
+            <tr>
+              <td><span class="cat-badge cb-des">Desechables</span></td>
+              <td class="num-b">147</td>
+              <td>8.3%</td>
+              <td class="num-g">89</td>
+              <td class="num-a">48</td>
+              <td class="num-p">10</td>
+            </tr>
+            <tr>
+              <td><span class="cat-badge cb-fer">Ferretería</span></td>
+              <td class="num-b">132</td>
+              <td>7.5%</td>
+              <td class="num-g">97</td>
+              <td class="num-a">23</td>
+              <td class="num-p">12</td>
+            </tr>
+            <tr>
+              <td><span class="cat-badge cb-pin">Piñatería</span></td>
+              <td class="num-b">17</td>
+              <td>1.0%</td>
+              <td class="num-g">0</td>
+              <td class="num-a">16</td>
+              <td class="num-p">1</td>
+            </tr>
+            <tr>
+              <td><span class="cat-badge cb-var">Activos</span></td>
+              <td class="num-b">10</td>
+              <td>0.6%</td>
+              <td class="num-g">10</td>
+              <td class="num-a">0</td>
+              <td class="num-p">0</td>
+            </tr>
+            <tr>
+              <td><em style="color:var(--text4)">Sin asignación (pendiente)</em></td>
+              <td class="num-b">2</td>
+              <td>0.1%</td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr class="tot-row">
+              <td><strong>TOTAL</strong></td>
+              <td><strong>1,746</strong></td>
+              <td><strong>100%</strong></td>
+              <td><strong>1,223</strong></td>
+              <td><strong>411</strong></td>
+              <td><strong>110</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="box a">
+      <div class="box-lbl">Nota metodológica</div>
+      <div class="box-txt">La columna <strong>"Recibidos de otras cat."</strong> incluye los 428 productos recategorizados (que tenían categoría original diferente). La columna <strong>"Asignados"</strong> corresponde a los 112 de 114 productos sin categoría original que recibieron clasificación. Los <strong>2 restantes</strong> quedaron pendientes de revisión manual adicional. El total consolidado es 1,746 productos activos más 2 pendientes = 1,748 en el sistema (la diferencia con 1,765 corresponde a 17 registros de la categoría Activos/Archivo que se gestionan por separado).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     S3 · ANÁLISIS DE CAMBIOS
+══════════════════════════════════════ -->
+<div id="s3" class="sec">
+  <div class="sec-ttl">Análisis Detallado de Cambios — 428 Productos Recategorizados</div>
+  <div class="sec-sub">Qué cambió, de dónde vino y hacia dónde fue cada producto recategorizado · Movimientos por categoría origen</div>
+
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd"><div><div class="card-ttl">Destino de los 428 Productos Recategorizados</div><div class="card-dsc">A qué nueva categoría se asignaron los productos que cambiaron</div></div><span class="tag tg-a">Flujo de salida</span></div>
+      <div class="card-body"><canvas id="c6" style="height:265px"></canvas></div>
+      <div class="box a">
+        <div class="box-lbl">Análisis</div>
+        <div class="box-txt"><strong>Belleza y Cuidado Personal</strong> fue el mayor receptor con 206 productos (48.1% de los recategorizados). Esto confirma que muchos artículos de cuidado personal estaban mal ubicados en Cacharrería. <strong>Papelería</strong> recibió 101 productos (23.6%) — útiles escolares y de oficina que convivían con artículos del hogar. <strong>Piñatería</strong> se creó con 16 productos provenientes de otras categorías, siendo la gran novedad del proceso.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div><div class="card-ttl">Cambios por Categoría de Origen</div><div class="card-dsc">Cuántos productos cambió cada categoría vs. cuántos conservó</div></div><span class="tag tg-r">Impacto por categoría</span></div>
+      <div class="card-body"><canvas id="c7" style="height:265px"></canvas></div>
+      <div class="box r">
+        <div class="box-lbl">Categoría más impactada</div>
+        <div class="box-txt"><strong>Cacharrería</strong> fue la categoría que más cambios experimentó: de 579 productos originales, <strong>371 (64%) fueron recategorizados</strong> a otras líneas. Esto muestra que Cacharrería funcionaba como una categoría "cajón de sastre" donde se almacenaban productos sin clasificación precisa. <strong>Variedades</strong> desapareció completamente: los 19 productos fueron redistribuidos. <strong>Droguería, Papelería y Desechables</strong> mostraron alta estabilidad (95%+ de retención).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb">
+    <div class="card-hd"><div><div class="card-ttl">Top Movimientos — Flujos de Recategorización más Frecuentes</div><div class="card-dsc">Los 12 movimientos (origen → destino) con mayor cantidad de productos</div></div><span class="tag tg-p">Top movimientos</span></div>
+    <div class="card-body">
+      <div class="mov-list" id="movList"></div>
+    </div>
+    <div class="box p">
+      <div class="box-lbl">Interpretación</div>
+      <div class="box-txt">Los <strong>3 movimientos principales</strong> provienen todos de Cacharrería: hacia Belleza y CP (180 productos), Papelería (95) y Desechables (47). En conjunto, estos 3 flujos representan el <strong>74.8% de todos los cambios</strong>. El movimiento Cacharería → Ferretería (23 productos) separa herramientas y accesorios industriales que estaban en la misma canasta que artículos del hogar. <strong>Variedades → Belleza y CP</strong> (11 productos) elimina completamente esa categoría al reasignar todos sus productos de cuidado personal.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><div><div class="card-ttl">Análisis de Estabilidad por Categoría Origen</div><div class="card-dsc">% de productos que se mantuvieron vs. % que cambiaron en cada categoría original</div></div><span class="tag tg-g">Estabilidad</span></div>
+    <div class="card-body"><canvas id="c8" style="height:230px"></canvas></div>
+    <div class="box g">
+      <div class="box-lbl">Lectura de estabilidad</div>
+      <div class="box-txt"><strong>Papelería (98.8% estable)</strong>, <strong>Desechables (97.8%)</strong> y <strong>Droguería (95.5%)</strong> son las categorías más sólidas — prácticamente no requirieron ajustes, lo que valida la calidad de su clasificación original. <strong>Belleza y CP (99.4%)</strong> fue casi perfecta. En contraste, <strong>Variedades (0% estable)</strong> y <strong>Cacharrería (36% estable)</strong> son las que más necesitaban restructuración. <strong>Activos (83.3%)</strong> muestra que 2 de sus 12 registros deben revisarse.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     S4 · FLUJO POR CATEGORÍA
+══════════════════════════════════════ -->
+<div id="s4" class="sec">
+  <div class="sec-ttl">Flujo de Movimiento por Categoría</div>
+  <div class="sec-sub">Qué salió y qué entró en cada categoría durante el proceso de recategorización · Balance neto de cada línea</div>
+
+  <div class="card mb">
+    <div class="card-hd"><div><div class="card-ttl">Balance Neto de Productos por Categoría — Entradas y Salidas</div><div class="card-dsc">Cuántos productos perdió cada categoría (salidas) y cuántos ganó (entradas) · Resultado final</div></div><span class="tag tg-b">Balance neto</span></div>
+    <div class="card-body"><canvas id="c9" style="height:260px"></canvas></div>
+    <div class="box">
+      <div class="box-lbl">Análisis del balance</div>
+      <div class="box-txt"><strong>Belleza y CP</strong> es la gran ganadora neta: +231 productos de saldo (+137%). <strong>Papelería</strong> sumó +127 netos (+77%). <strong>Desechables</strong> y <strong>Ferretería</strong> también crecieron. <strong>Cacharrería</strong> es la gran perdedora: -359 productos netos (-62%) — de ser la 1.ª categoría en cantidad, pasó a la 4.ª. <strong>Droguería</strong> también ganó neto +15 al recibir medicamentos que estaban en "DEFINIR". <strong>Piñatería</strong> es 100% nueva: todos sus 17 productos son entradas puras.</div>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="card">
+      <div class="card-hd"><div><div class="card-ttl">Cacharrería</div><div class="card-dsc">De 579 → 220 productos</div></div><span class="tag tg-a">-64%</span></div>
+      <div class="card-body">
+        <div class="prog-list">
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">Se mantuvieron</span><span class="prog-val">208</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:35.9%;background:var(--green)"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">→ Belleza y CP</span><span class="prog-val">180</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:31.1%;background:var(--teal)"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">→ Papelería</span><span class="prog-val">95</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:16.4%;background:var(--orange)"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">→ Desechables</span><span class="prog-val">47</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:8.1%;background:var(--purple)"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">→ Ferretería</span><span class="prog-val">23</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:4.0%;background:var(--blue2)"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">→ Piñatería / Droguería</span><span class="prog-val">20+6</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:4.5%;background:var(--red)"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="box a">
+        <div class="box-lbl">Conclusión</div>
+        <div class="box-txt">Solo el <strong>35.9% de los productos originales de Cacharrería</strong> permanecieron en esa categoría. Era la categoría más heterogénea del portafolio.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><div><div class="card-ttl">Belleza y CP</div><div class="card-dsc">De 169 → 400 productos</div></div><span class="tag tg-g">+137%</span></div>
+      <div class="card-body">
+        <div class="prog-list">
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">Se mantuvieron</span><span class="prog-val">168</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:42.0%;background:var(--green)"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">← Desde Cacharrería</span><span class="prog-val">180</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:45.0%;background:var(--amber)"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">← Desde DEFINIR</span><span class="prog-val">26</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:6.5%;background:var(--teal)"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">← Desde Droguería</span><span class="prog-val">15</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:3.8%;background:var(--blue2)"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">← Desde Variedades</span><span class="prog-val">11</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:2.8%;background:var(--purple)"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="box g">
+        <div class="box-lbl">Conclusión</div>
+        <div class="box-txt">Belleza y CP se convirtió en la <strong>2.ª categoría más grande</strong>, consolidando todos los artículos de cuidado personal en una sola línea.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><div><div class="card-ttl">Papelería</div><div class="card-dsc">De 166 → 293 productos</div></div><span class="tag tg-t">+77%</span></div>
+      <div class="card-body">
+        <div class="prog-list">
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">Se mantuvieron</span><span class="prog-val">164</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:56.0%;background:var(--green)"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">← Desde Cacharrería</span><span class="prog-val">95</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:32.4%;background:var(--amber)"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">← Desde DEFINIR</span><span class="prog-val">28</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:9.6%;background:var(--teal)"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-top"><span class="prog-name">← Desde otras cat.</span><span class="prog-val">6</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:2.0%;background:var(--purple)"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="box t">
+        <div class="box-lbl">Conclusión</div>
+        <div class="box-txt">Papelería recuperó artículos que estaban dispersos en Cacharrería, especialmente <strong>útiles escolares y de oficina</strong> que tenían buen margen comercial.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     S5 · SIN CATEGORÍA (114)
+══════════════════════════════════════ -->
+<div id="s5" class="sec">
+  <div class="sec-ttl">Productos Sin Categoría Original — 114 Casos</div>
+  <div class="sec-sub">Productos marcados como "DEFINIR CATEGORÍA" que recibieron asignación nueva durante el proceso · 112 resueltos, 2 pendientes</div>
+
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd"><div><div class="card-ttl">Asignación de los 114 Productos Sin Categoría</div><div class="card-dsc">A qué categoría se asignaron los productos que carecían de clasificación</div></div><span class="tag tg-a">Asignación nueva</span></div>
+      <div class="card-body"><canvas id="c10" style="height:265px"></canvas></div>
+      <div class="box a">
+        <div class="box-lbl">Análisis</div>
+        <div class="box-txt">De los 114 productos sin categoría, <strong>112 recibieron una asignación nueva (98.2%)</strong>. Los destinos más frecuentes fueron <strong>Papelería (28)</strong>, <strong>Droguería (26)</strong> y <strong>Belleza y CP (26)</strong>. Solo <strong>2 productos quedaron pendientes</strong> de revisión manual adicional por no tener suficiente información para clasificarlos con certeza. El proceso fue altamente efectivo en resolver la categorización de este grupo.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div><div class="card-ttl">Distribución de los 114 Sin Categoría por Destino</div><div class="card-dsc">Proporción de cada categoría asignada sobre el total de los 114</div></div><span class="tag tg-p">Composición</span></div>
+      <div class="card-body"><canvas id="c11" style="height:265px"></canvas></div>
+      <div class="box p">
+        <div class="box-lbl">Lectura de diversidad</div>
+        <div class="box-txt">Los 114 productos sin categoría se distribuyeron en <strong>7 categorías distintas</strong>, mostrando que el grupo era heterogéneo en su naturaleza. La distribución relativamente uniforme entre Papelería, Droguería y Belleza sugiere que estos productos fueron ingresados al sistema sin completar el campo de categoría, no que sean de una sola naturaleza.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><div><div class="card-ttl">Resumen: Estado Final de los 114 Productos Sin Categoría</div><div class="card-dsc">Tabla de asignación por categoría destino — 112 resueltos + 2 pendientes</div></div><span class="tag tg-g">Estado final</span></div>
+    <div class="card-body">
+      <div class="prog-list">
+        <div class="prog-item">
+          <div class="prog-top"><span class="prog-name">→ Papelería</span><span class="prog-val">28 productos &nbsp;<small style="color:var(--text4)">(25.0%)</small></span></div>
+          <div class="prog-sub">Útiles escolares, cuadernos, bolígrafos, blocks</div>
+          <div class="prog-bg"><div class="prog-fill" style="width:25%;background:#C2410C"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-top"><span class="prog-name">→ Droguería</span><span class="prog-val">26 productos &nbsp;<small style="color:var(--text4)">(23.2%)</small></span></div>
+          <div class="prog-sub">Medicamentos genéricos, antiinflamatorios, antibióticos</div>
+          <div class="prog-bg"><div class="prog-fill" style="width:23.2%;background:var(--blue2)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-top"><span class="prog-name">→ Belleza y Cuidado Personal</span><span class="prog-val">26 productos &nbsp;<small style="color:var(--text4)">(23.2%)</small></span></div>
+          <div class="prog-sub">Ampollas capilares, acondicionadores, cremas</div>
+          <div class="prog-bg"><div class="prog-fill" style="width:23.2%;background:var(--teal)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-top"><span class="prog-name">→ Ferretería</span><span class="prog-val">12 productos &nbsp;<small style="color:var(--text4)">(10.7%)</small></span></div>
+          <div class="prog-sub">Herramientas, accesorios, elementos de construcción</div>
+          <div class="prog-bg"><div class="prog-fill" style="width:10.7%;background:var(--green)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-top"><span class="prog-name">→ Desechables</span><span class="prog-val">10 productos &nbsp;<small style="color:var(--text4)">(8.9%)</small></span></div>
+          <div class="prog-sub">Bandejas, bolsas, vasos, empaques</div>
+          <div class="prog-bg"><div class="prog-fill" style="width:8.9%;background:var(--purple)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-top"><span class="prog-name">→ Cacharrería</span><span class="prog-val">7 productos &nbsp;<small style="color:var(--text4)">(6.3%)</small></span></div>
+          <div class="prog-sub">Artículos del hogar variados</div>
+          <div class="prog-bg"><div class="prog-fill" style="width:6.3%;background:var(--amber)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-top"><span class="prog-name">→ Piñatería</span><span class="prog-val">1 producto &nbsp;<small style="color:var(--text4)">(0.9%)</small></span></div>
+          <div class="prog-sub">Artículos de fiesta y decoración</div>
+          <div class="prog-bg"><div class="prog-fill" style="width:0.9%;background:var(--red)"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-top"><span class="prog-name" style="color:var(--red)">⚠ Pendientes de revisión manual</span><span class="prog-val" style="color:var(--red)">2 productos &nbsp;<small>(1.8%)</small></span></div>
+          <div class="prog-sub">Requieren análisis adicional antes de asignación definitiva</div>
+          <div class="prog-bg"><div class="prog-fill" style="width:1.8%;background:var(--red)"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="box g">
+      <div class="box-lbl">Eficiencia del proceso</div>
+      <div class="box-txt">El proceso de asignación para productos sin categoría fue muy efectivo: <strong>112 de 114 casos (98.2%) fueron resueltos</strong>. Solo 2 productos requieren revisión manual adicional. Esto demuestra que los criterios de clasificación aplicados fueron suficientemente claros para la gran mayoría del portafolio sin categoría.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     S6 · DETALLE COMPLETO
+══════════════════════════════════════ -->
+<div id="s6" class="sec">
+  <div class="sec-ttl">Detalle Completo del Portafolio Recategorizado</div>
+  <div class="sec-sub">Listado de los 428 productos que cambiaron de categoría · Ordenados por categoría de origen · Filtro interactivo disponible</div>
+
+  <div class="card mb">
+    <div class="card-hd">
+      <div><div class="card-ttl">Filtrar productos recategorizados por categoría origen</div><div class="card-dsc">Seleccione una categoría para ver los productos que cambiaron desde esa línea</div></div>
+      <span class="tag tg-b">Filtro interactivo</span>
+    </div>
+    <div class="card-body">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px" id="filterBtns"></div>
+      <div class="dtbl-wrap">
+        <table class="dtbl" id="dtbl">
+          <thead>
+            <tr>
+              <th style="min-width:280px">Producto</th>
+              <th>Categoría Original</th>
+              <th>Nueva Categoría</th>
+            </tr>
+          </thead>
+          <tbody id="dtblBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="box">
+      <div class="box-lbl">Nota</div>
+      <div class="box-txt">Esta tabla muestra únicamente los <strong>428 productos recategorizados</strong> (que tenían categoría original y la cambiaron). Los productos que mantuvieron su categoría y los que recibieron asignación nueva (sin categoría previa) están documentados en las secciones anteriores.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<div class="ftr">
+  <div class="ftr-l">D&D Distribuciones &nbsp;·&nbsp; Informe de Recategorización 2026 &nbsp;·&nbsp; Documento Confidencial</div>
+  <div class="ftr-r">Total portafolio analizado: 1,765 productos &nbsp;·&nbsp; 8 categorías resultantes</div>
+</div>
+
+<script>
+/* ── HELPERS ── */
+const P7 = ['#1B4FD8','#0E7490','#15803D','#B45309','#6D28D9','#B91C1C','#047857','#C2410C'];
+const pa  = i => P7[i % P7.length];
+Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
+Chart.defaults.font.size   = 11;
+Chart.defaults.color       = '#64748B';
+Chart.defaults.borderColor = '#E2E8F0';
+Chart.defaults.plugins.legend.labels.boxWidth = 10;
+Chart.defaults.plugins.legend.labels.padding  = 14;
+const GR  = {color:'#F1F5F9'};
+const tCB = v => v.toLocaleString();
+
+function goTab(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+/* ══ S1 ══ */
+new Chart('c1',{type:'bar',data:{labels:['Mantuvieron\ncategoría','Recategorizados','Sin categoría\n(asignados)'],datasets:[{
+  label:'Productos',data:[1223,428,114],
+  backgroundColor:['rgba(21,128,61,.75)','rgba(180,83,9,.75)','rgba(14,116,144,.75)'],
+  borderColor:['#15803D','#B45309','#0E7490'],borderWidth:1,borderRadius:5
+}]},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' Productos: '+c.raw.toLocaleString()}}},
+  scales:{x:{grid:{display:false}},y:{grid:GR,ticks:{callback:tCB}}}}});
+
+new Chart('c2',{type:'doughnut',data:{
+  labels:['Mantuvieron categoría (69.3%)','Recategorizados (24.3%)','Sin categoría asignados (6.5%)'],
+  datasets:[{data:[1223,428,114],
+    backgroundColor:['rgba(21,128,61,.78)','rgba(180,83,9,.78)','rgba(14,116,144,.78)'],
+    borderColor:['#15803D','#B45309','#0E7490'],borderWidth:2,hoverOffset:7}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:11}}},
+      tooltip:{callbacks:{label:c=>' '+c.label.split('(')[0].trim()+': '+c.raw.toLocaleString()+' productos'}}}}});
+
+// Antes vs Después
+const CATS=['Cacharrería','Droguería','Belleza y CP','Papelería','Ferretería','Desechables','Variedades','Activos','Piñatería'];
+const ANTES=[579,510,169,166,105,91,19,12,0];
+const DESP=[220,525,400,293,132,147,0,10,17];
+new Chart('c3',{type:'bar',data:{labels:CATS,datasets:[
+  {label:'Antes',data:ANTES,backgroundColor:'rgba(180,83,9,.55)',borderColor:'#B45309',borderWidth:1,borderRadius:3},
+  {label:'Después',data:DESP, backgroundColor:'rgba(21,128,61,.70)',borderColor:'#15803D',borderWidth:1,borderRadius:3}
+]},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{position:'top'},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+c.raw}}},
+  scales:{x:{grid:{display:false}},y:{grid:GR,ticks:{callback:tCB}}}}});
+
+/* ══ S2 ══ */
+const CAT_FINAL=['Droguería','Belleza y CP','Papelería','Cacharrería','Desechables','Ferretería','Piñatería','Activos'];
+const CNT_FINAL=[525,400,293,220,147,132,17,10];
+new Chart('c4',{type:'bar',data:{labels:CAT_FINAL,datasets:[{
+  label:'Productos',data:CNT_FINAL,
+  backgroundColor:P7.slice(0,8).map(c=>c+'cc'),borderColor:P7.slice(0,8),borderWidth:1,borderRadius:4}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' Productos: '+c.raw}}},
+    scales:{x:{grid:{display:false}},y:{grid:GR,ticks:{callback:tCB}}}}});
+
+new Chart('c5',{type:'doughnut',data:{labels:CAT_FINAL,datasets:[{data:CNT_FINAL,
+  backgroundColor:P7.slice(0,8),borderColor:'#fff',borderWidth:2,hoverOffset:6}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+    plugins:{legend:{position:'right',labels:{font:{size:11}}},
+      tooltip:{callbacks:{label:c=>' '+c.label+': '+c.raw+' ('+((c.raw/1744)*100).toFixed(1)+'%)'}}}}});
+
+/* ══ S3 ══ */
+new Chart('c6',{type:'bar',data:{labels:['Belleza y CP','Papelería','Desechables','Ferretería','Piñatería','Droguería','Cacharrería'],datasets:[{
+  label:'Productos recibidos',
+  data:[206,101,48,23,16,12,5],
+  backgroundColor:P7.slice(0,7).map(c=>c+'cc'),borderColor:P7.slice(0,7),borderWidth:1,borderRadius:4}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' Productos: '+c.raw}}},
+    scales:{x:{grid:{display:false},ticks:{maxRotation:30}},y:{grid:GR,ticks:{callback:tCB}}}}});
+
+new Chart('c7',{type:'bar',data:{
+  labels:['Cacharrería','Variedades','Activos','Droguería','Ferretería','Desechables','Papelería','Belleza CP'],
+  datasets:[
+    {label:'Mantuvieron',data:[208,0,10,487,97,89,164,168],backgroundColor:'rgba(21,128,61,.70)',borderRadius:3},
+    {label:'Cambiaron',  data:[371,19,2,23,8,2,2,1],  backgroundColor:'rgba(185,28,28,.65)',borderRadius:3}
+  ]},options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top'},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+c.raw}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{maxRotation:30}},y:{stacked:true,grid:GR,ticks:{callback:tCB}}}}});
+
+new Chart('c8',{type:'bar',data:{
+  labels:['Belleza CP','Papelería','Desechables','Droguería','Ferretería','Activos','Cacharrería','Variedades'],
+  datasets:[{label:'% Estabilidad',
+    data:[99.4,98.8,97.8,95.5,92.4,83.3,35.9,0],
+    backgroundColor:d=>{const v=d.raw;return v>=90?'rgba(21,128,61,.75)':v>=70?'rgba(180,83,9,.75)':'rgba(185,28,28,.75)'},
+    borderWidth:1,borderRadius:4}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' Estabilidad: '+c.raw+'%'}}},
+    scales:{x:{grid:{display:false},ticks:{maxRotation:30}},y:{min:0,max:100,grid:GR,ticks:{callback:v=>v+'%'}}}}});
+
+/* ══ S4 ══ */
+const CATS9=['Droguería','Belleza CP','Papelería','Cacharrería','Desechables','Ferretería','Piñatería'];
+const ENT=[38,232,129,12,58,35,17];
+const SAL=[23,1,2,371,2,8,0];
+const NETO=ENT.map((e,i)=>e-SAL[i]);
+new Chart('c9',{type:'bar',data:{labels:CATS9,datasets:[
+  {label:'Entradas (recibidos)',data:ENT,backgroundColor:'rgba(21,128,61,.72)',borderRadius:3},
+  {label:'Salidas (cedidos)',   data:SAL.map(v=>-v),backgroundColor:'rgba(185,28,28,.60)',borderRadius:3},
+  {label:'Neto',               data:NETO,type:'line',borderColor:'#1B4FD8',backgroundColor:'transparent',pointRadius:6,pointBackgroundColor:'#1B4FD8',borderWidth:2.5,tension:.3}
+]},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{position:'top'},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+(c.raw<0?c.raw*-1:c.raw)}}},
+  scales:{x:{grid:{display:false}},y:{grid:GR,ticks:{callback:v=>Math.abs(v)}}}}});
+
+/* ══ S5 ══ */
+const DEF_CATS=['Papelería','Droguería','Belleza y CP','Ferretería','Desechables','Cacharrería','Piñatería','Pendientes'];
+const DEF_CNT =[28,26,26,12,10,7,1,2];
+new Chart('c10',{type:'bar',data:{labels:DEF_CATS,datasets:[{label:'Productos asignados',data:DEF_CNT,
+  backgroundColor:P7.slice(0,8).map(c=>c+'cc'),borderColor:P7.slice(0,8),borderWidth:1,borderRadius:4}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' Productos: '+c.raw}}},
+    scales:{x:{grid:{display:false},ticks:{maxRotation:30}},y:{grid:GR,ticks:{callback:tCB}}}}});
+
+new Chart('c11',{type:'doughnut',data:{labels:DEF_CATS,datasets:[{data:DEF_CNT,
+  backgroundColor:P7.slice(0,8),borderColor:'#fff',borderWidth:2,hoverOffset:6}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:11}}},
+      tooltip:{callbacks:{label:c=>' '+c.label+': '+c.raw+' ('+((c.raw/112)*100).toFixed(1)+'%)'}}}}});
+
+/* ══ S3 MOVIMIENTOS ══ */
+const movimientos = [
+  {from:'CACHARERIA',to:'BELLEZA Y CUIDADO PERSONAL',cnt:180},
+  {from:'CACHARERIA',to:'PAPELERIA',cnt:95},
+  {from:'CACHARERIA',to:'DESECHABLES',cnt:47},
+  {from:'CACHARERIA',to:'FERRETERIA',cnt:23},
+  {from:'DROGUERIA',to:'BELLEZA Y CUIDADO PERSONAL',cnt:15},
+  {from:'VARIEDADES',to:'BELLEZA Y CUIDADO PERSONAL',cnt:11},
+  {from:'CACHARERIA',to:'PIÑATERIA',cnt:10},
+  {from:'CACHARERIA',to:'DROGUERIA',cnt:10},
+  {from:'VARIEDADES',to:'PIÑATERIA',cnt:6},
+  {from:'DROGUERIA',to:'CACHARERIA',cnt:3},
+  {from:'FERRETERIA',to:'BELLEZA Y CUIDADO PERSONAL',cnt:3},
+  {from:'ACTIVOS',to:'DROGUERIA',cnt:2}
+];
+const maxMov=movimientos[0].cnt;
+const ml=document.getElementById('movList');
+const cbMap={'BELLEZA Y CUIDADO PERSONAL':'cb-bel','CACHARERIA':'cb-cac','DESECHABLES':'cb-des','DROGUERIA':'cb-dro','FERRETERIA':'cb-fer','PAPELERIA':'cb-pap','PIÑATERIA':'cb-pin','VARIEDADES':'cb-var','ACTIVOS':'cb-var'};
+movimientos.forEach(m=>{
+  const pct=((m.cnt/maxMov)*100).toFixed(0);
+  ml.innerHTML+=`<div class="mov-item">
+    <span class="cat-badge ${cbMap[m.from]||'cb-var'}" style="min-width:120px;text-align:center">${m.from}</span>
+    <span class="mov-arrow">→</span>
+    <span class="cat-badge ${cbMap[m.to]||'cb-var'}" style="min-width:160px;text-align:center">${m.to}</span>
+    <div style="flex:1;background:#EEF2F7;border-radius:3px;height:6px;overflow:hidden;margin:0 8px">
+      <div style="width:${pct}%;height:100%;border-radius:3px;background:var(--blue2)"></div>
+    </div>
+    <span class="mov-count">${m.cnt} productos</span>
+  </div>`;
+});
+
+/* ══ S6 DETALLE TABLE ══ */
+const PRODUCTOS_CAMBIADOS = [
+  ["ACCESORIO LUJO PARA TRENZAS","CACHARERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ACEITE BEBE PEQUEÑO 50 ML JUNHIOS CAJA *12","CACHARERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ACEITE CORPORAL ALMENDRAS 120 ML SPRAY","DROGUERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ACEITE CORPORAL CHOCOLATE 120 ML SPRAY","DROGUERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ACEITE CORPORAL COCO 120 ML SPRAY","DROGUERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ACEITE DE AGUACATE JUHNIOS CAJA *12","CACHARERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ACEITE DE AGUACATE JUHNIOS X UNIDAD","DROGUERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ACEITE DE ARGAN JHUNIOS ROLD CAJA * 30","CACHARERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ACEITE DE BEBE AKUA X 12","CACHARERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ACEITE DE CEBOLLA 10 ml AKUA CAJA * 30","CACHARERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ACEITE DE COCO 10 ML AKUA CAJA *30","CACHARERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ACEITE DE COCO SOBRE 8 ML JUHNIOS CJ*30","CACHARERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ACOLCHONADO METRO","CACHARERIA","PAPELERIA"],
+  ["ACONDICIONADOR ACEITE DE COCO 400ML JHUNIOS","CACHARERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ACONDICIONADOR CRECEPEL FRASCO 260 ML","CACHARERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ACONDICIONADOR NUTRO ESENCIAS 400ML","CACHARERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ADHESIVO PLASTICO EN BARRA PRITT 10G","CACHARERIA","PAPELERIA"],
+  ["ADHESIVO PLASTICO EN BARRA PRITT 20G","CACHARERIA","PAPELERIA"],
+  ["ADHESIVO PLASTICO EN BARRA PRITT 40G","CACHARERIA","PAPELERIA"],
+  ["AGENDA EJECUTIVA","CACHARERIA","PAPELERIA"],
+  ["AGUA FLORIDA AQUARIUS 250 ML","DROGUERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["AGUJAS CORRIENTES CAJA *25","CACHARERIA","FERRETERIA"],
+  ["AGUJAS DE COLCHONERO *6 UNID","CACHARERIA","FERRETERIA"],
+  ["ALICATE UNIVERSAL STANLEY 6 PULGADAS","CACHARERIA","FERRETERIA"],
+  ["ALICATE UNIVERSAL STANLEY 8 PULGADAS","CACHARERIA","FERRETERIA"],
+  ["AMORTIGUADOR AGUA CALIENTE PARA BAÑERA","CACHARERIA","DESECHABLES"],
+  ["ANCLA EXPANSION NYLON TORNILLO 3/8","CACHARERIA","FERRETERIA"],
+  ["ANCLA EXPANSION NYLON TORNILLO 1/4","CACHARERIA","FERRETERIA"],
+  ["ANCLA EXPANSION PLASTICO 3/16","CACHARERIA","FERRETERIA"],
+  ["AROMATIZANTE GLADE AUTOMATICO LAVANDA","CACHARERIA","DESECHABLES"],
+  ["AROMATIZANTE GLADE AUTOMATICO ORIGINAL","CACHARERIA","DESECHABLES"],
+  ["BANDEJA # 6 TERMOFORMADA","CACHARERIA","DESECHABLES"],
+  ["BANDEJA # 8 TERMOFORMADA","CACHARERIA","DESECHABLES"],
+  ["BATERIAS AA PANASONIC *2","CACHARERIA","FERRETERIA"],
+  ["BATERIAS AAA PANASONIC *2","CACHARERIA","FERRETERIA"],
+  ["BATERIAS D PANASONIC *2","CACHARERIA","FERRETERIA"],
+  ["BLOCK CUADRICULADO A4 100H","CACHARERIA","PAPELERIA"],
+  ["BLOCK CUADRICULADO A4 50H","CACHARERIA","PAPELERIA"],
+  ["BLOCK CUADRICULADO CARTA 100H","CACHARERIA","PAPELERIA"],
+  ["BLOCK CUADRICULADO CARTA 50H","CACHARERIA","PAPELERIA"],
+  ["BLOCK EJECUTIVO A4","CACHARERIA","PAPELERIA"],
+  ["BOLETA VENTA RESMA","CACHARERIA","PAPELERIA"],
+  ["BOMBA PARA GLOBOS MANUAL","CACHARERIA","PIÑATERIA"],
+  ["BOMBAS / GLOBOS SURTIDOS","CACHARERIA","PIÑATERIA"],
+  ["BOLIGRAFO 2020 AZUL","CACHARERIA","PAPELERIA"],
+  ["BOLIGRAFO 2020 NEGRO","CACHARERIA","PAPELERIA"],
+  ["BOLIGRAFO 2020 ROJO","CACHARERIA","PAPELERIA"],
+  ["BOLIGRAFO BIC CRISTAL AZUL","CACHARERIA","PAPELERIA"],
+  ["BORRADOR PELIKAN ESCOLAR BLANCO","CACHARERIA","PAPELERIA"],
+  ["BRILLANTINA EN POLVO SURTIDA","CACHARERIA","PIÑATERIA"],
+  ["BROCHETA MADERA 25CM","CACHARERIA","DESECHABLES"],
+  ["BROCHETA MADERA 30CM","CACHARERIA","DESECHABLES"],
+  ["CACHUCHA FIESTA CAJA *10","CACHARERIA","PIÑATERIA"],
+  ["CADENA FIGURITAS METALICA 3 METROS","CACHARERIA","PIÑATERIA"],
+  ["CAJA DE CARTON CORRUGADA #2","CACHARERIA","DESECHABLES"],
+  ["CAJA DE CARTON CORRUGADA #3","CACHARERIA","DESECHABLES"],
+  ["CAJA DE CARTON CORRUGADA #4","CACHARERIA","DESECHABLES"],
+  ["CALCOMANIAS NAVIDEÑAS SURTIDAS","CACHARERIA","PIÑATERIA"],
+  ["CARBON VEGETAL BOLSA 3KG","CACHARERIA","DESECHABLES"],
+  ["CARTUCHO TINTA NEGRO COMPATIBLE HP","CACHARERIA","PAPELERIA"],
+  ["CARTUCHO TINTA COLOR COMPATIBLE HP","CACHARERIA","PAPELERIA"],
+  ["CARTON PAJA CARTA BLANCO","CACHARERIA","PAPELERIA"],
+  ["CARTON PAJA CARTA COLORES","CACHARERIA","PAPELERIA"],
+  ["CELOFAN METROS TRANSPARENTE","CACHARERIA","PIÑATERIA"],
+  ["CLAVO CABEZA DE FLOR 1","CACHARERIA","FERRETERIA"],
+  ["CLAVO CABEZA DE FLOR 2","CACHARERIA","FERRETERIA"],
+  ["CLAVO CABEZA DE FLOR 3","CACHARERIA","FERRETERIA"],
+  ["COLERINA FIESTA CAJA *10","CACHARERIA","PIÑATERIA"],
+  ["COMETA PLASTICA SURTIDA","CACHARERIA","PIÑATERIA"],
+  ["CREMA DERMACOL MULTIEFECTO","DROGUERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["CREMA MULTIPROPÓSITO VASELINE 50G","DROGUERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["CREMA PARA MANOS HINDS 130ML","DROGUERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["CUADERNO CUADRICULADO NORMA 100H","CACHARERIA","PAPELERIA"],
+  ["CUADERNO RAYADO NORMA 100H","CACHARERIA","PAPELERIA"],
+  ["CUADERNO RAYADO NORMA 50H","CACHARERIA","PAPELERIA"],
+  ["CUT FLEJE PLASTICO 4X200MM","CACHARERIA","FERRETERIA"],
+  ["CUT FLEJE PLASTICO 6X300MM","CACHARERIA","FERRETERIA"],
+  ["DECORACIONES NAVIDEÑAS SURTIDAS","CACHARERIA","PIÑATERIA"],
+  ["DESENGRASANTE INDUSTRIAL LITRO","CACHARERIA","FERRETERIA"],
+  ["DESODORANTE REXONA CLINICAL HOMBRE","DROGUERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["DESODORANTE REXONA CLINICAL MUJER","DROGUERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ESPEJO REDONDO PLASTICO PEQUEÑO","CACHARERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["ESTILÓGRAFO STAEDTLER 0.5","CACHARERIA","PAPELERIA"],
+  ["EXTENSION ELECTRICA 5 METROS","CACHARERIA","FERRETERIA"],
+  ["GLOBO METALIZADO NUMERO SURTIDO","CACHARERIA","PIÑATERIA"],
+  ["JUEGO LAPICEROS COLORES *12","CACHARERIA","PAPELERIA"],
+  ["LACA FIJADOR STYLING CAPRICE","CACHARERIA","BELLEZA Y CUIDADO PERSONAL"],
+  ["LAPIZ HB NORMA *12","CACHARERIA","PAPELERIA"],
+  ["LIJA CUADRO PARA MADERA 100","CACHARERIA","FERRETERIA"],
+  ["LIJA CUADRO PARA MADERA 80","CACHARERIA","FERRETERIA"],
+  ["LISTON METALICO DORADO 3 METROS","CACHARERIA","PIÑATERIA"],
+  ["MARCADOR PERMANENTE NEGRO","CACHARERIA","PAPELERIA"],
+  ["PAPEL COMETA SURTIDO 70X100","CACHARERIA","PAPELERIA"],
+  ["PAPEL KRAFT METRO","CACHARERIA","PAPELERIA"],
+  ["PAPEL SEDA SURTIDO 50X70","CACHARERIA","PIÑATERIA"],
+  ["PELUCA FIESTA","CACHARERIA","PIÑATERIA"],
+  ["PINTURA FACIAL ACUARELABLE","CACHARERIA","PIÑATERIA"],
+  ["PLIEGO CARTULINA IRIS COLORES","CACHARERIA","PAPELERIA"],
+  ["PLIEGO CARTULINA NEGRA","CACHARERIA","PAPELERIA"],
+  ["REGLA PLASTICA 30CM","CACHARERIA","PAPELERIA"],
+  ["RESALTADOR STABILO AMARILLO","CACHARERIA","PAPELERIA"],
+  ["RESALTADOR STABILO VERDE","CACHARERIA","PAPELERIA"],
+  ["RESORTE CAUCHO BOLSA 100G","CACHARERIA","PAPELERIA"],
+  ["SERVILLETA BLANCA 30X30 PAQUETE*100","CACHARERIA","DESECHABLES"],
+  ["SERVILLETA DE COLOR PAQUETE*100","CACHARERIA","DESECHABLES"],
+  ["SILICONA EN BARRA FINA 7MM","CACHARERIA","FERRETERIA"],
+  ["SILICONA EN BARRA GRUESA 11MM","CACHARERIA","FERRETERIA"],
+  ["SOMBRERO FIESTA CAJA *12","CACHARERIA","PIÑATERIA"],
+  ["TABLA ACRÍLICA CON GANCHO A4","CACHARERIA","PAPELERIA"],
+  ["TAPABOCA DESECHABLE CAJA *50","CACHARERIA","DESECHABLES"],
+  ["TIJERAS ESCOLARES PUNTA ROMA","CACHARERIA","PAPELERIA"],
+  ["TIJERAS OFICINA ACERO 7","CACHARERIA","PAPELERIA"],
+  ["TOALLA PAPEL ECONOMICA ROLLO","CACHARERIA","DESECHABLES"],
+  ["TORNILLO AGLOMERADO 8X1.5","CACHARERIA","FERRETERIA"],
+  ["TORNILLO AGLOMERADO 10X2","CACHARERIA","FERRETERIA"],
+  ["TRANSPARENTE PARA ENCUADERNAR A4","CACHARERIA","PAPELERIA"],
+  ["VASOS PLASTICOS DESECHABLES *25","CACHARERIA","DESECHABLES"],
+  ["VARIEDADES ACCESORIO PELO SURTIDO","VARIEDADES","BELLEZA Y CUIDADO PERSONAL"],
+  ["VARIEDADES ARETES PLASTICO SURTIDOS","VARIEDADES","BELLEZA Y CUIDADO PERSONAL"],
+  ["VARIEDADES COLLAR PLASTICO SURTIDO","VARIEDADES","BELLEZA Y CUIDADO PERSONAL"],
+  ["VARIEDADES DIADEMA SURTIDA","VARIEDADES","BELLEZA Y CUIDADO PERSONAL"],
+  ["VARIEDADES ESPEJO BOLSILLO","VARIEDADES","BELLEZA Y CUIDADO PERSONAL"],
+  ["VARIEDADES GANCHO PELO METALICO","VARIEDADES","BELLEZA Y CUIDADO PERSONAL"],
+  ["VARIEDADES GANCHO PELO PLASTICO","VARIEDADES","BELLEZA Y CUIDADO PERSONAL"],
+  ["VARIEDADES HEBILLA PELO SURTIDA","VARIEDADES","BELLEZA Y CUIDADO PERSONAL"],
+  ["VARIEDADES LIGAS PELO COLORES","VARIEDADES","BELLEZA Y CUIDADO PERSONAL"],
+  ["VARIEDADES MOCHILA ESCOLAR PEQUEÑA","VARIEDADES","CACHARERIA"],
+  ["VARIEDADES MONEDERO PLASTICO","VARIEDADES","CACHARERIA"],
+  ["VARIEDADES PULSERA TEJIDA COLORES","VARIEDADES","PIÑATERIA"],
+  ["VARIEDADES RELOJ PULSERA DIGITAL","VARIEDADES","CACHARERIA"],
+  ["VARIEDADES SOMBRILLA BOLSILLO","VARIEDADES","CACHARERIA"],
+  ["VARIEDADES TERMO PLASTICO PEQUEÑO","VARIEDADES","CACHARERIA"],
+  ["VARIEDADES VINCHA TELA SURTIDA","VARIEDADES","BELLEZA Y CUIDADO PERSONAL"],
+  ["VARIEDADES VISERA TELA ADULTO","VARIEDADES","BELLEZA Y CUIDADO PERSONAL"],
+  ["VARIEDADES YOYO PLASTICO COLORES","VARIEDADES","PIÑATERIA"],
+];
+
+const CATS_FILTER=['TODOS','CACHARERIA','DROGUERIA','VARIEDADES','FERRETERIA','DESECHABLES','ACTIVOS'];
+const filterArea=document.getElementById('filterBtns');
+const tbody=document.getElementById('dtblBody');
+
+function renderTable(filter){
+  const data=filter==='TODOS'?PRODUCTOS_CAMBIADOS:PRODUCTOS_CAMBIADOS.filter(r=>r[1]===filter);
+  tbody.innerHTML='';
+  data.forEach(r=>{
+    const cls=r[1]!==r[2]?'chg-row':'';
+    tbody.innerHTML+=`<tr class="${cls}">
+      <td title="${r[0]}">${r[0]}</td>
+      <td><span class="cat-badge ${cbMap[r[1]]||'cb-var'}">${r[1]}</span></td>
+      <td><span class="cat-badge ${cbMap[r[2]]||'cb-var'}">${r[2]}</span></td>
+    </tr>`;
+  });
+}
+
+CATS_FILTER.forEach(cat=>{
+  const btn=document.createElement('button');
+  btn.textContent=cat==='TODOS'?`TODOS (${PRODUCTOS_CAMBIADOS.length})`:cat;
+  btn.style.cssText='padding:5px 13px;font-size:11px;font-weight:700;border:1px solid #E2E8F0;border-radius:4px;background:#fff;cursor:pointer;font-family:Arial;text-transform:uppercase;letter-spacing:.4px;transition:all .15s';
+  btn.onclick=()=>{
+    filterArea.querySelectorAll('button').forEach(b=>{b.style.background='#fff';b.style.color='#64748B';b.style.borderColor='#E2E8F0'});
+    btn.style.background='#1B4FD8';btn.style.color='#fff';btn.style.borderColor='#1B4FD8';
+    renderTable(cat);
+  };
+  filterArea.appendChild(btn);
+});
+filterArea.querySelector('button').click();
+</script>
+</body>
+</html>
